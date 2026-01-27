@@ -1,0 +1,26 @@
+# MCP сервер для Битрикс24
+# ЗАЧЕМ: Зависимости для работы с Битрикс24 API и MCP протоколом
+
+# MCP и Битрикс24
+fastmcp==0.2.0
+fast-bitrix24==1.4.2
+python-dotenv==1.0.0
+
+# FastAPI сервер
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.5.3
+aiohttp==3.9.1
+
+# Конфигурация
+pyyaml==6.0.1
+
+# Работа с PDF и DOCX файлами
+PyPDF2==3.0.1
+python-docx==1.2.0
+pyyaml>=6.0
+
+# Тестирование
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx>=0.26.0

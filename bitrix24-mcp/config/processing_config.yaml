@@ -1,0 +1,57 @@
+# Конфигурация сервиса обработки входящих писем
+# ЗАЧЕМ: Централизованное управление параметрами сервиса
+
+# Универсальные справочники Bitrix24
+lists:
+  categories_id: 215          # УС с категориями писем
+  history_id: 227             # УС с историей анализа
+  iblock_type_id: "lists_socnet"  # Тип инфоблока для УС
+
+# Настройки обработки писем
+processing:
+  batch_size: 10              # Количество писем за один проход
+  interval_seconds: 300       # Интервал между проходами (5 минут)
+  max_retries: 3              # Максимум повторных попыток при ошибке
+  retry_delay: 60             # Задержка перед повторной попыткой (секунды)
+  
+# Фильтры для поиска писем
+filters:
+  type_id: 4                  # Тип активности: 4 = Email
+  direction: 2                # Направление: 2 = Входящие
+  exclude_processed: true     # Исключить уже обработанные письма
+  date_from: null             # Дата начала (null = без ограничения)
+  date_to: null               # Дата окончания (null = без ограничения)
+  
+# Настройки Yandex GPT
+yandex_gpt:
+  model: "yandexgpt-lite"     # Модель: yandexgpt-lite или yandexgpt
+  temperature: 0.3            # Креативность (0.0-1.0)
+  max_tokens: 2000            # Максимум токенов в ответе
+  timeout: 30                 # Таймаут запроса (секунды)
+  
+# Настройки логирования
+logging:
+  level: "INFO"               # Уровень: DEBUG, INFO, WARNING, ERROR
+  log_prompts: true           # Логировать промпты в Yandex GPT
+  log_responses: true         # Логировать ответы от Yandex GPT
+  mask_api_keys: true         # Маскировать API ключи в логах
+  log_file: "logs/processing.log"  # Файл для логов
+  error_log_file: "logs/errors.log"  # Файл для ошибок
+  
+# Режим работы сервиса
+service:
+  mode: "manual"              # Режим: manual, cron, continuous
+  auto_start: false           # Автозапуск при старте приложения
+  
+# Ограничения и лимиты
+limits:
+  max_attachment_size: 10485760  # Максимальный размер вложения (10 MB)
+  max_attachments: 5          # Максимум вложений для обработки
+  max_description_length: 5000  # Максимум символов в описании для УС
+  
+# Маппинг типов CRM сущностей
+crm_types:
+  "1": "lead"                 # Лид
+  "2": "deal"                 # Сделка
+  "3": "contact"              # Контакт
+  "4": "company"              # Компания
