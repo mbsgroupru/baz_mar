@@ -108,7 +108,7 @@ class YandexVisionOCR:
     
     def _extract_text_from_response(self, response: dict) -> str:
         """
-        Извлечь текст из ответа OCR API
+I        Извлечь текст из ответа OCR API
         ЗАЧЕМ: Парсинг структуры ответа API
         
         Args:
